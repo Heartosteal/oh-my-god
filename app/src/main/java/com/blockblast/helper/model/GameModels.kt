@@ -19,6 +19,12 @@ data class BlockShape(
     }
 }
 
+data class DetectedSlotBlock(
+    val shape: BlockShape,
+    val centerX: Float,
+    val centerY: Float
+)
+
 data class PlacementStep(
     val slotIndex: Int,      // 0, 1, 2 (하단 왼쪽/가운데/오른쪽)
     val order: Int,          // 1, 2, 3 (배치 순서)
@@ -63,9 +69,6 @@ data class BoardCalibration(
     }
 
     companion object {
-        /**
-         * 27장의 실제 Block Blast 플레이 스크린샷을 기반으로 정밀 실측한 비율 좌표.
-         */
         fun defaultForScreen(screenWidth: Int, screenHeight: Int): BoardCalibration {
             val w = screenWidth.toFloat()
             val h = screenHeight.toFloat()
